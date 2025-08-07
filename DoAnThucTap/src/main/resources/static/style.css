@@ -11,7 +11,6 @@
         display: flex;
         align-items: center;
         justify-content: center;
-
     }
 
     .container {
@@ -107,7 +106,7 @@
             }
 
 
-    .auth-card {
+  .container-sign {
         background: white;
         border-radius: 20px;
         box-shadow: 0 10px 30px rgba(0,0,0,0.1);
@@ -117,7 +116,7 @@
         min-height: 600px;
     }
 
-    .auth-left {
+    .left-content {
         background: linear-gradient(135deg, #74b9ff 0%, #0984e3 100%);
         color: white;
         display: flex;
@@ -128,7 +127,7 @@
         min-height: 600px;
     }
 
-    .auth-left::before {
+    .left-content::before {
         content: '';
         position: absolute;
         top: -50%;
@@ -139,14 +138,14 @@
         border-radius: 50%;
     }
 
-    .auth-left h1 {
+    .left-content h1 {
         font-size: 3rem;
-        font-weight: 300;
+        font-weight: 600;
         z-index: 2;
         position: relative;
     }
 
-    .auth-right {
+    .right-content {
         padding: 60px 40px;
         display: flex;
         flex-direction: column;
@@ -163,19 +162,10 @@
         transition: all 0.3s ease;
     }
 
-    .form-control:focus {
-        border-color: #74b9ff;
-        box-shadow: 0 0 0 0.2rem rgba(116, 185, 255, 0.25);
-        transform: translateY(-2px);
-    }
-
     .btn-primary {
-        background: linear-gradient(135deg, #74b9ff 0%, #0984e3 100%);
-        border: none;
         border-radius: 25px;
         padding: 15px;
         font-weight: 500;
-        text-transform: uppercase;
         letter-spacing: 1px;
         transition: all 0.3s ease;
     }
@@ -186,31 +176,26 @@
         box-shadow: 0 5px 15px rgba(116, 185, 255, 0.4);
     }
 
-    .link-primary {
-        color: #74b9ff !important;
-        text-decoration: none;
-    }
-
-    .link-primary:hover {
-        color: #0984e3 !important;
-        text-decoration: underline;
-    }
-
-    @media (max-width: 700px) {
-        .auth-left {
+    @media (max-width: 1000px) {
+        .left-content {
             min-height: 200px;
         }
 
-        .auth-left h1 {
-            font-size: 2rem;
+        .left-content h1 {
+            font-size: 50px;
         }
 
-        .auth-right {
+        .right-content{
             padding: 40px 30px;
             min-height: auto;
         }
 
-        .auth-card {
+        .container-sign {
             min-height: auto;
         }
-    }
+
+        body{
+            padding : 20px;
+        }
+
+
