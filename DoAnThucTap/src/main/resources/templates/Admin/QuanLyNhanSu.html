@@ -1,356 +1,70 @@
 <!DOCTYPE html>
-<html lang="vi">
+<html lang="vi" xmlns:th="http://www.w3.org/1999/xhtml">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Quản lý nhân viên</title>
-  <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
-  <style>
-    body {
-        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-        background-color: #f0f2f5;
-        min-height: 100vh;
-        padding: 20px;
-    }
+    <meta charset="UTF-8">
+    <link rel="stylesheet" th:href="@{/admin.css}">
+    <title>Quản lý nhân sự</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
 
-    .main-container {
-        max-width: 1200px;
-        margin: 0 auto;
-        background: white;
-        border-radius: 15px;
-        box-shadow: 0 5px 20px rgba(0,0,0,0.1);
-        overflow: hidden;
-    }
-
-    .sidebar {
-        background: linear-gradient(135deg, #74b9ff 0%, #0984e3 100%);
-        color: white;
-        min-height: 600px;
-        padding: 30px 20px;
-    }
-
-    .sidebar h4 {
-        font-weight: 600;
-        margin-bottom: 30px;
-        display: flex;
-        align-items: center;
-        gap: 10px;
-    }
-
-    .nav-item {
-        background: rgba(255,255,255,0.1);
-        margin-bottom: 15px;
-        border-radius: 25px;
-        padding: 12px 20px;
-        cursor: pointer;
-        transition: all 0.3s ease;
-        display: flex;
-        align-items: center;
-        gap: 10px;
-    }
-
-    .nav-item:hover, .nav-item.active {
-        background: rgba(255,255,255,0.2);
-        transform: translateX(5px);
-    }
-
-    .content-area {
-        padding: 30px;
-        background: #f8f9fa;
-    }
-
-    .tab-header {
-        display: flex;
-        gap: 15px;
-        margin-bottom: 25px;
-    }
-
-    .tab-btn {
-        background: transparent;
-        border: 2px solid #dee2e6;
-        color: #6c757d;
-        padding: 10px 20px;
-        border-radius: 20px;
-        cursor: pointer;
-        transition: all 0.3s ease;
-    }
-
-    .tab-btn.active {
-        background: #74b9ff;
-        color: white;
-        border-color: #74b9ff;
-    }
-
-    .action-buttons {
-        display: flex;
-        justify-content: flex-end;
-        margin-bottom: 20px;
-    }
-
-    .btn-add {
-        background: linear-gradient(135deg, #74b9ff 0%, #0984e3 100%);
-        border: none;
-        color: white;
-        padding: 10px 25px;
-        border-radius: 20px;
-        font-weight: 500;
-    }
-
-    .employee-table {
-        background: white;
-        border-radius: 10px;
-        padding: 20px;
-        box-shadow: 0 2px 10px rgba(0,0,0,0.05);
-    }
-
-    .table {
-        margin-bottom: 0;
-    }
-
-    .table th {
-        background-color: #f8f9fa;
-        border: none;
-        font-weight: 600;
-        color: #495057;
-        padding: 15px;
-    }
-
-    .table td {
-        border: none;
-        padding: 15px;
-        vertical-align: middle;
-    }
-
-    .table tbody tr {
-        border-bottom: 1px solid #dee2e6;
-    }
-
-    .status-badge {
-        padding: 5px 12px;
-        border-radius: 15px;
-        font-size: 12px;
-        font-weight: 600;
-    }
-
-    .status-active {
-        background-color: #d4edda;
-        color: #155724;
-    }
-
-    .avatar {
-        width: 35px;
-        height: 35px;
-        border-radius: 50%;
-        background: linear-gradient(135deg, #74b9ff 0%, #0984e3 100%);
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        color: white;
-        font-weight: 600;
-        font-size: 14px;
-    }
-
-    .employee-avatar {
-        width: 40px;
-        height: 40px;
-        border-radius: 50%;
-        background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        color: white;
-        font-weight: 600;
-        font-size: 16px;
-    }
-
-    @media (max-width: 768px) {
-        .main-container {
-            border-radius: 0;
-        }
-
-        .sidebar {
-            min-height: auto;
-            padding: 20px;
-        }
-
-        .content-area {
-            padding: 20px;
-        }
-
-        .tab-header {
-            flex-wrap: wrap;
-        }
-
-        .table-responsive {
-            font-size: 14px;
-        }
-    }
-  </style>
 </head>
 <body>
-<div class="main-container">
-  <div class="row g-0">
-    <!-- Sidebar -->
-    <div class="col-lg-3">
-      <div class="sidebar">
-        <h4>
-          <div class="avatar">Q</div>
-          Quản lý dự án
-        </h4>
+<div class="container">
+    <div class="row g-0">
 
-        <div class="nav-item">
-          Quản lý dự án
+        <div class="col-lg-3">
+            <div class="navigation">
+                <h4>
+                    Quản lý dự án
+                </h4>
+
+                <div class="nav-item">
+                    Quản lý dự án
+                </div>
+
+                <div class="nav-item active">
+                    Quản lý nhân sự
+                </div>
+            </div>
         </div>
 
-        <div class="nav-item active">
-          Quản lý nhân viên
+        <div class="col-lg-9">
+            <div class="content">
+                <h4>Quản lý nhân sự</h4>
+
+                <div class="header">
+                    <button class="btn btn-add">Thêm nhân sự</button>
+                </div>
+
+                <div class="main">
+                    <table class="table">
+                        <thead>
+                        <tr>
+                            <th>Tên nhân sự</th>
+                            <th>Email</th>
+                            <th>Số điện thoại</th>
+                            <th>Chức vụ</th>
+                            <th></th>
+                        </tr>
+                        </thead>
+
+                        <tbody>
+                        <tr>
+                            <td>
+                                <strong>Le Cong Duc</strong>
+                            </td>
+                            <td> congduc1801@gmail.com</td>
+                            <td> 0823285756</td>
+                            <td><span class="status-badge status-active">Quản trị viên</span></td>
+                        </tr>
+                        </tbody>
+
+                    </table>
+                </div>
+            </div>
         </div>
-      </div>
     </div>
-
-    <!-- Content Area -->
-    <div class="col-lg-9">
-      <div class="content-area">
-        <!-- Tab Header -->
-        <div class="tab-header">
-          <button class="tab-btn">Tất cả nhân viên</button>
-          <button class="tab-btn active">Quản lý nhân viên</button>
-        </div>
-
-        <!-- Action Buttons -->
-        <div class="action-buttons">
-          <button class="btn btn-add">Thêm nhân viên</button>
-        </div>
-
-        <!-- Employee Table -->
-        <div class="employee-table">
-          <div class="table-responsive">
-            <table class="table">
-              <thead>
-              <tr>
-                <th>Tên nhân viên</th>
-                <th>Số đơn vị</th>
-                <th>Dự án tham gia</th>
-              </tr>
-              </thead>
-              <tbody>
-              <tr>
-                <td>
-                  <div class="d-flex align-items-center gap-3">
-                    <div class="employee-avatar">NV</div>
-                    <strong>abc</strong>
-                  </div>
-                </td>
-                <td><span class="badge bg-primary">2</span></td>
-                <td><span class="status-badge status-active">Leader</span></td>
-              </tr>
-              <tr>
-                <td colspan="3" class="text-center text-muted" style="height: 120px;">
-                  <em>Thêm nhân viên mới...</em>
-                </td>
-              </tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
-<script>
-  // Tab switching
-  document.querySelectorAll('.tab-btn').forEach(btn => {
-      btn.addEventListener('click', function() {
-          document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-          this.classList.add('active');
-      });
-  });
-
-  // Navigation
-  document.querySelectorAll('.nav-item').forEach(item => {
-      item.addEventListener('click', function() {
-          document.querySelectorAll('.nav-item').forEach(i => i.classList.remove('active'));
-          this.classList.add('active');
-
-          // Update page title based on selected nav
-          const text = this.textContent.trim();
-          if (text === 'Quản lý dự án') {
-              // Switch to project management interface
-              window.location.href = '#project-management';
-          } else if (text === 'Quản lý nhân viên') {
-              // Stay on employee management
-              window.location.href = '#employee-management';
-          }
-      });
-  });
-
-  // Add employee button
-  document.querySelector('.btn-add').addEventListener('click', function() {
-      // Simple modal simulation
-      const name = prompt('Nhập tên nhân viên:');
-      const units = prompt('Nhập số đơn vị:');
-      const role = prompt('Nhập vai trò (VD: Leader, Developer, Tester):');
-
-      if (name && units && role) {
-          const tbody = document.querySelector('tbody');
-          const emptyRow = tbody.querySelector('tr:last-child');
-
-          // Create new employee row
-          const newRow = document.createElement('tr');
-          const initials = name.split(' ').map(word => word[0]).join('').toUpperCase().slice(0, 2);
-
-          newRow.innerHTML = `
-              <td>
-                  <div class="d-flex align-items-center gap-3">
-                      <div class="employee-avatar">${initials}</div>
-                      <strong>${name}</strong>
-                  </div>
-              </td>
-              <td><span class="badge bg-primary">${units}</span></td>
-              <td><span class="status-badge status-active">${role}</span></td>
-          `;
-
-          // Insert before empty row
-          tbody.insertBefore(newRow, emptyRow);
-      }
-  });
-
-  // Add some sample data
-  function addSampleEmployees() {
-      const sampleEmployees = [
-          { name: 'Nguyễn Văn A', units: '3', role: 'Developer' },
-          { name: 'Trần Thị B', units: '1', role: 'Tester' },
-          { name: 'Lê Văn C', units: '4', role: 'Designer' }
-      ];
-
-      const tbody = document.querySelector('tbody');
-      const emptyRow = tbody.querySelector('tr:last-child');
-
-      sampleEmployees.forEach(emp => {
-          const newRow = document.createElement('tr');
-          const initials = emp.name.split(' ').map(word => word[0]).join('').toUpperCase().slice(0, 2);
-
-          newRow.innerHTML = `
-              <td>
-                  <div class="d-flex align-items-center gap-3">
-                      <div class="employee-avatar">${initials}</div>
-                      <strong>${emp.name}</strong>
-                  </div>
-              </td>
-              <td><span class="badge bg-primary">${emp.units}</span></td>
-              <td><span class="status-badge status-active">${emp.role}</span></td>
-          `;
-
-          tbody.insertBefore(newRow, emptyRow);
-      });
-  }
-
-  // Load sample data after page loads
-  document.addEventListener('DOMContentLoaded', function() {
-      setTimeout(addSampleEmployees, 1000);
-  });
-</script>
 </body>
 </html>
